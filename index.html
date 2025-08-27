@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ganpati VIP Free Recharge Offer</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#f59e0b;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(245,158,11,0.07), transparent),
+                  linear-gradient(180deg,#041025 0%, var(--bg) 100%);
+      color:#e6eef8;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .container{
+      width:980px;
+      max-width:98%;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow: 0 20px 60px rgba(2,6,23,0.7);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    /* Left - main form */
+    .left{
+      padding:34px;
+      background: linear-gradient(180deg, rgba(12,18,30,0.5), rgba(6,10,18,0.4));
+      position:relative;
+    }
+
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .brand .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb86b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#081223;font-size:18px;
+      box-shadow: 0 6px 18px rgba(245,158,11,0.18), inset 0 -4px 8px rgba(255,255,255,0.06);
+    }
+    h1{margin:12px 0 4px;font-size:22px;letter-spacing:0.2px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:18px;margin-top:18px;border:1px solid rgba(255,255,255,0.03);
+    }
+
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type="text"], select{
+      width:100%; padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04); background:var(--glass); color:inherit; outline:none; font-size:15px;
+    }
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+
+    .plans{display:flex;gap:10px;margin-top:10px}
+    .plan{
+      flex:1;padding:12px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,0.03);
+      cursor:pointer; user-select:none;
+    }
+    .plan.selected{box-shadow: 0 10px 30px rgba(5,10,20,0.6), 0 2px 0 rgba(255,255,255,0.02) inset; border:1px solid rgba(245,158,11,0.18); transform: translateY(-4px);}
+
+    .operators{display:flex;gap:8px;margin-top:10px}
+    .op{flex:1;padding:10px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .op.selected{border:1px solid rgba(255,255,255,0.06); box-shadow: 0 6px 20px rgba(0,0,0,0.6);}
+
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#ffb86b);color:#081223;font-weight:700;border:none;cursor:pointer;margin-top:14px;
+      box-shadow: 0 12px 30px rgba(245,158,11,0.12);
+    }
+
+    /* Right panel - VIP card */
+    .right{
+      padding:28px;background:
+      linear-gradient(180deg, rgba(6,10,18,0.2), rgba(2,6,12,0.2));
+      display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;
+      border-left:1px solid rgba(255,255,255,0.02);
+    }
+    .vip-card{width:100%;padding:18px;border-radius:14px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .vip-title{display:flex;justify-content:space-between;align-items:center}
+    .crown{font-size:20px;background:rgba(245,158,11,0.12);padding:8px;border-radius:10px;color:var(--accent)}
+    .speech{margin-top:12px;color:var(--muted);font-size:14px;min-height:72px}
+
+    .play{
+      margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;background:transparent;color:var(--accent);font-weight:700;
+    }
+
+    .small{font-size:12px;color:var(--muted)}
+    footer.disclaimer{padding:18px;text-align:center;border-top:1px dashed rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+
+    /* Step 2 - missed call area (hidden initially) */
+    .missed-call-wrap{display:none;padding:30px;text-align:center}
+    .missed-call-wrap.active{display:block}
+    .missed-cta{margin-top:16px}
+    .congrats{display:none;margin-top:18px;padding:14px;border-radius:10px;background:linear-gradient(90deg, rgba(34,197,94,0.08), rgba(6,95,70,0.03)); color:#dff7ea;border:1px solid rgba(34,197,94,0.12)}
+    .congrats.show{display:block}
+
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr; padding:14px}
+      .right{order:-1}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <div class="left">
+      <div class="brand">
+        <div class="logo">VIP</div>
+        <div>
+          <div style="font-size:13px;color:var(--muted)">Special Ganpati Offer</div>
+          <h1>Free Recharge — Ganpati VIP</h1>
+          <p class="lead">Ek unique mauka — limited slots. Recharge ke liye apna number aur plan choose karein, phir WhatsApp par confirm hoga.</p>
+        </div>
+      </div>
+
+      <div class="card" id="step1">
+        <label for="phone">Mobile Number</label>
+        <input id="phone" type="text" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="numeric" />
+
+        <div style="margin-top:12px">
+          <label>Choose Plan</label>
+          <div class="plans" id="plans">
+            <div class="plan selected" data-value="599">₹599 (Premium)</div>
+            <div class="plan" data-value="349">₹349 (Standard)</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Choose Operator</label>
+          <div class="operators" id="ops">
+            <div class="op selected" data-value="Airtel">Airtel</div>
+            <div class="op" data-value="Jio">Jio</div>
+            <div class="op" data-value="BSNL">BSNL</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+          <button class="btn" id="rechargeNow">Recharge Now</button>
+          <div class="small">Ya data WhatsApp par jayega: <strong>+91 7310159417</strong></div>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">
+          <strong>Note:</strong> WhatsApp link mobile par khulega. Agar aap desktop par ho to WhatsApp Web open karein.
+        </div>
+      </div>
+
+      <!-- Step 2: Missed call section (same left area, toggled by JS) -->
+      <div class="card missed-call-wrap" id="step2">
+        <h2 style="margin:0">Missed Call for Verification</h2>
+        <p class="small" style="margin-top:8px;color:var(--muted)">Aapko ek missed call karni hogi verify karne ke liye. Call button press karke device se missed call dein.</p>
+
+        <div class="missed-cta">
+          <!-- tel: link with USSD style. '#' encoded as %23 -->
+          <a id="missedCallBtn" class="btn" href="#">Give Missed Call</a>
+        </div>
+
+        <div style="margin-top:12px">
+          <button id="confirmMissed" class="btn" style="background:transparent;color:#dff7ea;border:1px solid rgba(255,255,255,0.04)">Missed Call Complete</button>
+        </div>
+
+        <div class="congrats" id="congratsBox">
+          <h3>🎉 Congratulations!</h3>
+          <p style="margin:6px 0">Aapka recharge process successfully complete ho gaya hai. Ganpati Bappa Morya!</p>
+        </div>
+      </div>
+
+      <footer class="disclaimer">
+        <strong>Disclaimer:</strong> Ye offer promotional purpose ke liye hai. Recharge ka redemption aur delivery company policies ke subject par hai. Savdhani: apna personal details share karne se pehle verify karein.
+      </footer>
+    </div>
+
+    <div class="right">
+      <div class="vip-card">
+        <div class="vip-title">
+          <div>
+            <div style="font-size:12px;color:var(--muted)">Exclusive</div>
+            <div style="font-weight:800;font-size:18px">Ganpati VIP Experience</div>
+          </div>
+          <div class="crown">VIP</div>
+        </div>
+
+        <div class="speech" id="speechText">
+          "Ganpati Special Offer! Jai Ganesh — Sirf chuninda users ke liye free recharge. Jaldi karein, limited slots VIP ke liye!"
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="play" id="playSpeech">🔊 Play Speech</button>
+          <div style="font-size:13px;color:var(--muted)">Voice will use your browser's speech synthesis.</div>
+        </div>
+      </div>
+
+      <div style="width:100%;text-align:center">
+        <div style="font-size:12px;color:var(--muted)">How it works</div>
+        <ol style="text-align:left;color:var(--muted);padding-left:18px;margin:8px 0 0 0;font-size:13px">
+          <li>Form fill karein → Recharge Now → WhatsApp confirm.</li>
+          <li>Page second step open hogi → Missed call karke verify karein.</li>
+          <li>Verification ke baad "Congratulations" message milega.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+<script>
+  (function(){
+    // Config
+    const WHATSAPP_NUMBER_INCL_CC = '917310159417'; // +91 7310159417
+    const MISSED_CALL_USSD = '*21*7310159417%23'; // encoded # as %23 for tel: links
+    const OFFER_TEXT = document.getElementById('speechText').innerText.trim();
+
+    // Elements
+    const plans = document.querySelectorAll('.plan');
+    const ops = document.querySelectorAll('.op');
+    const phoneInput = document.getElementById('phone');
+    const rechargeBtn = document.getElementById('rechargeNow');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const missedCallBtn = document.getElementById('missedCallBtn');
+    const confirmMissed = document.getElementById('confirmMissed');
+    const congratsBox = document.getElementById('congratsBox');
+
+    // helper: get selected
+    function getSelectedPlan(){
+      const s = document.querySelector('.plan.selected');
+      return s ? s.dataset.value : '599';
+    }
+    function getSelectedOp(){
+      const s = document.querySelector('.op.selected');
+      return s ? s.dataset.value : 'Airtel';
+    }
+
+    // plan click
+    plans.forEach(p=>{
+      p.addEventListener('click', ()=>{
+        plans.forEach(x=>x.classList.remove('selected'));
+        p.classList.add('selected');
+      });
+    });
+
+    ops.forEach(o=>{
+      o.addEventListener('click', ()=>{
+        ops.forEach(x=>x.classList.remove('selected'));
+        o.classList.add('selected');
+      });
+    });
+
+    // Recharge Now handler
+    rechargeBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const phone = (phoneInput.value || '').trim();
+      if(!/^[6-9]\d{9}$/.test(phone)){
+        alert('कृपया valid 10-digit mobile number डालें (India).');
+        phoneInput.focus();
+        return;
+      }
+
+      const plan = getSelectedPlan();
+      const op = getSelectedOp();
+
+      // Build message
+      const message = encodeURIComponent(
+        `Ganpati VIP Offer - Requesting Recharge\nNumber: ${phone}\nPlan: ₹${plan}\nOperator: ${op}\nReference: Ganpati VIP`
+      );
+
+      // Build WhatsApp link (opens WhatsApp with prefilled message)
+      const waLink = `https://wa.me/${WHATSAPP_NUMBER_INCL_CC}?text=${message}`;
+
+      // Save info to sessionStorage so after reload step=2 can read it
+      sessionStorage.setItem('ganpati_offer', JSON.stringify({phone,plan,op,timestamp:Date.now()}));
+
+      // Open WhatsApp in new tab/window
+      window.open(waLink, '_blank');
+
+      // Redirect / reload to step 2 as query param ?step=2
+      // Using location.href ensures page reload as user asked
+      setTimeout(()=>{
+        const url = new URL(window.location.href);
+        url.searchParams.set('step','2');
+        window.location.href = url.toString();
+      }, 600);
+    });
+
+    // Missed call link
+    missedCallBtn.setAttribute('href', `tel:${MISSED_CALL_USSD}`);
+    missedCallBtn.addEventListener('click', function(){
+      // On click, the device will attempt the tel: action. We can't detect call completion.
+      // We'll still keep the Confirm button for user to press after they completed the missed call.
+      // Optionally store timestamp
+      sessionStorage.setItem('ganpati_missed_called_at', Date.now());
+    });
+
+    // Confirm missed call
+    confirmMissed.addEventListener('click', ()=>{
+      // simple UI show
+      congratsBox.classList.add('show');
+
+      // Optionally clear saved data or mark completed
+      sessionStorage.setItem('ganpati_offer_completed', Date.now());
+    });
+
+    // Web Speech API - play offer speech
+    const playBtn = document.getElementById('playSpeech');
+    playBtn.addEventListener('click', ()=>{
+      if('speechSynthesis' in window){
+        const s = new SpeechSynthesisUtterance(OFFER_TEXT);
+        s.lang = 'hi-IN';
+        s.rate = 1;
+        s.pitch = 1;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(s);
+      } else {
+        alert('Sorry, आपकी ब्राउज़र में Speech Synthesis supported नहीं है.');
+      }
+    });
+
+    // On load: if ?step=2 show missed call section, else show step1
+    (function handleStepOnLoad(){
+      const params = new URLSearchParams(window.location.search);
+      const step = params.get('step') || (sessionStorage.getItem('ganpati_offer') ? '2' : '1');
+      if(step === '2'){
+        step1.style.display = 'none';
+        step2.classList.add('active');
+        // optionally auto-scroll to missed call area
+        setTimeout(()=>{ document.getElementById('app').scrollIntoView({behavior:'smooth'}); }, 200);
+      } else {
+        step1.style.display = 'block';
+        step2.classList.remove('active');
+      }
+    })();
+
+    // Fill phone from session if available (small convenience)
+    (function fillFromSession(){
+      try{
+        const data = JSON.parse(sessionStorage.getItem('ganpati_offer') || 'null');
+        if(data && data.phone) phoneInput.value = data.phone;
+      }catch(e){}
+    })();
+
+  })();
+</script>
+</body>
+</html>
